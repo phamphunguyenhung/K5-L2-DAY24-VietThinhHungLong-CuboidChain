@@ -33,11 +33,11 @@
 
 ## Viet (L1 · T; K1 Thinh; K2 Hung)
 
-**Đã làm ở vòng 1 (lượt T):** nhận 84 hộp pre-label của 6 frame `s01f00`–`s01f50` (`r0_L1.csv`). Sau khi sửa còn 88 hộp (`r1_L1_T.csv`). Trong 39 dòng lỗi L1 trong audit, 37 dòng là lỗi trên pre-label (`PL`): xóa 7 hộp thừa (`E6`), thêm 11 hộp thiếu (`E5`), sửa hướng 8 hộp (`E1`), sửa kích thước 6 hộp (`E3`), đổi lớp 2 hộp (`E4`), lệch tâm 3 hộp (`E7`) và 1 dòng `E2` do Thinh ghi nhận trên lượt T.
+**Đã làm ở vòng 1 (lượt T):** nhận 84 hộp pre-label của 6 frame `s01f00`–`s01f50` (`r0_L1.csv`). Sau khi sửa còn 88 hộp (`r1_L1_T.csv`). 37 dòng ở [ghi chú sửa pre-label L1](l1_prelabel_changes.csv) ghi lại: xóa 7 hộp thừa (`E6`), thêm 11 hộp thiếu (`E5`), sửa hướng 8 hộp (`E1`), sửa kích thước 6 hộp (`E3`), đổi lớp 2 hộp (`E4`), lệch tâm 3 hộp (`E7`). Thinh ghi 1 lỗi `E2` ở lượt K1.
 
 **Kiểm chéo:** K1 (Thinh) có 88 hộp, K2 (Hưng) có 87 hộp. Hưng ghi một lỗi trên lượt T: hộp 6748 (`E6`), hộp ma trên bụi cây, đã xóa. Thinh bỏ sót hộp này.
 
-**Mâu thuẫn cần thống nhất với Hưng:** hộp 6748 (#22, `s01f10`) được tôi sửa hướng 180° (`E1`, dòng 13), nhưng Hưng đánh giá là hộp ma và đã xóa (`E6`, dòng 84). Cả hai dòng nên giữ, và kết luận cuối là xóa.
+**Mâu thuẫn cần thống nhất với Hưng:** hộp 6748 (#22, `s01f10`) được tôi sửa hướng 180° (`E1`, ghi chú sửa pre-label), nhưng Hưng đánh giá là hộp ma và đã xóa (`E6`, audit K2). Cả hai dòng nên giữ, và kết luận cuối là xóa.
 
 **Dùng AI:** Claude Code tạo task CVAT 3D, chuyển LiDAR sang PCD, gắn ảnh camera, nạp pre-label, xuất snapshot và soạn bản nháp audit từ ghi chú sửa tay của tôi. Claude cũng đặt rx, ry về 0 cho 4 hộp bị nghiêng nhẹ (ID 6812, 6813, 6772, 6821) để snapshot qua được bước kiểm tra. `[Viet xác nhận: đã soi camera từng hộp hay chưa.]`
 
@@ -46,3 +46,15 @@
 **Chỉ số:** `[điền sau khi bạn chọn; ví dụ: số lỗi E1 + E5 trên 10 hộp, cùng định nghĩa với các thành viên khác]`.
 
 **Mục tiêu:** `[điền sau khi bạn chọn]`. Số nền vòng 1: `[điền theo chỉ số đã chọn]`.
+
+## Thinh (L2 · T; K1 trên L1; K2 trên L5)
+
+**Vòng 1, lượt T trên L2.** Tạo task CVAT 3D và chỉnh 6 frame. Snapshot gốc có 74 hộp, bản T có 76 hộp và bản K2 của Long có 79 hộp. Cả ba bản đã có trên GitHub.
+
+**Lượt K1 trên L1.** Hạ hộp Car `6743` ở `s01f00` khoảng 0,32 m theo 232 điểm LiDAR lân cận. Đã xuất snapshot K1 và ghi lỗi `E2`. Codex hỗ trợ phép đo, sửa trên snapshot và chạy lại luật kiểm đáy.
+
+**Chuẩn bị K2 trên L5.** Đối chiếu 27 cờ của bản T với LiDAR và camera. Hộp Cyclist `17956` ở `s05f30` trùng cột và dải cây. Chờ snapshot K1 của Việt để kiểm lại trên bản bàn giao.
+
+**Thay đổi đề xuất cho vòng 2.** Kiểm tra đáy hộp bằng góc nhìn ngang và các điểm mặt đường cục bộ trước khi chuyền L2. Khi cờ script xuất hiện ở đoạn có dốc, lề hoặc vật che khuất, kiểm chứng trước khi hạ hoặc nâng hộp.
+
+**Chỉ số và mục tiêu.** Đếm lỗi `E2` được ghi nhận ở K1 và K2 trên mỗi 10 hộp của bản T cùng vòng. Số nền vòng 1 là 6 lỗi trên 76 hộp, tương đương 0,79 lỗi trên 10 hộp. Mục tiêu đề xuất cho vòng 2 là giảm ít nhất 50%, còn tối đa 0,39 lỗi trên 10 hộp khi làm tròn hai chữ số.

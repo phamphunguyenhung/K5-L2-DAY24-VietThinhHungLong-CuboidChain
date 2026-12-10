@@ -1,0 +1,2 @@
+de_xuat_id,rule_id,clip_frame,quy_tac_hien_tai,de_nghi,bang_chung,trang_thai,nguoi_duyet
+CR-01,R-V0-03,s01f00,"Ghi E2 khi đáy lệch mặt đường cục bộ trên 0,30 m.","Giữ ngưỡng 0,30 m. Xác nhận mặt đường liền kề cùng làn bằng góc nhìn ngang trước khi chỉnh z. Ghi ca cần phân xử khi vùng LiDAR chủ yếu là lề hoặc cây.","L1 hộp 6743 có 232 điểm LiDAR lân cận và lệch đáy 0,32 m. Cờ ở L5 hộp 17956 trùng cột và dải cây trên cam05/cam06 nên là lỗi E6.",cho_duyet,
