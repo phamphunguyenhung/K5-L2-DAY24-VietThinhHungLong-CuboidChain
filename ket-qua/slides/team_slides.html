@@ -22,6 +22,8 @@ p { margin: 0; }
 .foot { position: absolute; left: 128px; bottom: 64px; font-size: 24px; color: var(--soft); }
 .pg { position: absolute; right: 128px; bottom: 64px; font-size: 24px; color: var(--soft); }
 .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.cd { font-family: Consolas, 'Courier New', monospace; font-size: 24px; font-weight: 700; color: var(--blue); margin-top: 16px; }
+.status { font-size: 30px; line-height: 1.4; background: var(--mist); border-radius: 12px; padding: 24px 32px; margin-top: 36px; }
 .card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; }
 .name { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
 .txt { font-size: 28px; line-height: 1.38; color: var(--soft); }
@@ -54,8 +56,8 @@ td.k { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; }
   <p class="eyebrow">DAY 24 · CUBOID CHAIN · NHÓM VIETTHINHHUNGLONG · K5-L2</p>
   <h1>Việc cần làm của cả nhóm ở vòng 1</h1>
   <p class="lead">Trạng thái hiện tại, việc của từng người, quy tắc khi sửa nhãn và các lệnh để làm.</p>
-  <p class="foot">Cập nhật 17:40, ngày 10/12 · nhánh main · soạn bởi Hưng</p>
-  <p class="pg">1 / 5</p>
+  <p class="foot">Cập nhật 17:55, ngày 10/12 · nhánh main · soạn bởi Hưng</p>
+  <p class="pg">1 / 6</p>
 </section>
 
 <section class="slide alt" id="s2">
@@ -70,7 +72,7 @@ td.k { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; }
     <tr><td class="k">L5 · Hùng</td><td class="ok">xong</td><td class="wait">chờ Viet</td><td class="wait">chờ Thịnh</td></tr>
   </table>
   <p class="foot">Nguồn: ket-qua/snapshots và audit_log_r1.csv trên main · r0 của cả 5 phần việc đã có</p>
-  <p class="pg">2 / 5</p>
+  <p class="pg">2 / 6</p>
 </section>
 
 <section class="slide" id="s3">
@@ -85,7 +87,7 @@ td.k { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; }
     <div class="card" style="background:var(--mist)"><p class="name" style="color:var(--ink)">Cả nhóm</p><p class="txt">Mỗi người ghi phần mình vào member_report_v0.md. Hiện mới có Long và Hưng.</p></div>
   </div>
   <p class="foot">K2 chỉ bắt đầu khi đã có snapshot K1 của phần việc đó trên main</p>
-  <p class="pg">3 / 5</p>
+  <p class="pg">3 / 6</p>
 </section>
 
 <section class="slide alt" id="s4">
@@ -100,7 +102,20 @@ td.k { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; }
     <li><b>git pull trước khi push.</b> audit_log_r1.csv: cột luot chỉ là 2 hoặc 3, gộp dòng khi xung đột, không ghi đè.</li>
   </ol>
   <p class="foot">Chi tiết 11 trường hợp: ket-qua/edgecases.md</p>
-  <p class="pg">4 / 5</p>
+  <p class="pg">4 / 6</p>
+</section>
+
+<section class="slide" id="s5b">
+  <p class="eyebrow">LÀM NHANH HƠN</p>
+  <h2>Soi bằng ảnh, sửa bằng JSON</h2>
+  <div class="grid3">
+    <div class="card"><p class="name">Chỉ soi hộp cần soi</p><p class="txt">Hộp mới thêm và hộp bị cờ ngoài E7. Không xem lại cả 80 hộp của một phần việc.</p><p class="cd">contact_sheet.py --flagged</p></div>
+    <div class="card"><p class="name">Một ảnh, tám hộp</p><p class="txt">Ảnh camera quanh từng hộp cho biết ngay là xe, người hay bụi cây. 15 hộp soi xong trong 2 ảnh.</p><p class="cd">contact_sheet.py --new-vs</p></div>
+    <div class="card"><p class="name">Sửa hàng loạt</p><p class="txt">Xóa, đảo hướng, hạ đáy bằng một file JSON thay cho kéo chuột từng hộp trong CVAT.</p><p class="cd">cvat_apply_fixes.py</p></div>
+  </div>
+  <p class="status">Không tự động sửa kích thước, tâm hoặc hướng theo cờ: cách đó đã làm Bus và Cyclist sai ở vòng 1. Chi tiết: ket-qua/bai_hoc_vong1.md.</p>
+  <p class="foot">Trong CVAT: xem hộp chiếu trên camera trước khi kéo. AUTO L1–L3 chưa kiểm chứng, thử rồi Undo nếu không khớp</p>
+  <p class="pg">5 / 6</p>
 </section>
 
 <section class="slide" id="s5">
@@ -115,7 +130,7 @@ td.k { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; }
   <p class="cap">Xuất snapshot từ CVAT ngay sau khi lưu</p>
   <p class="cmd">python scripts/export_snapshot.py --host http://localhost:8080 --user TEN --task ID --out ket-qua/snapshots/r1_L2_K2.csv</p>
   <p class="foot">Mật khẩu CVAT đặt trong biến CVAT_PASSWORD, không ghi vào repo</p>
-  <p class="pg">5 / 5</p>
+  <p class="pg">6 / 6</p>
 </section>
 
 </div>
