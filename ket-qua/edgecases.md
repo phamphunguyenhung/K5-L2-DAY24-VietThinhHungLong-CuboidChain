@@ -12,8 +12,15 @@ Căn cứ: đối chiếu LiDAR + ảnh camera trên `r1_L3_T.csv` và `r1_L2_K1
 | 6 | Cụm điểm nằm trong hàng cây/dải cây ven đường có hình dáng xe (L3 72195, 72196, 72240; L2 72247) | thường chỉ `E2`/`E7` | Cờ hình học không chứng minh được hộp ma; camera mới cho thấy không có xe | Xóa hộp, ghi `E6` |
 | 7 | Cụm điểm sát bờ rào/vách trạm (L3 s03f30: 72225, 72226 là Cyclist giả) | `E3`/`E7` | Trụ, vách trạm xe buýt và hàng cây có tỉ lệ giống Cyclist | Xóa hộp, ghi `E6` |
 | 8 | Xe buýt đỗ sát xe ego chỉ lộ một mặt (L3 s03f30) | không (thiếu hộp) | Pre-label bỏ sót, nằm trong cụm điểm lớn gần LiDAR | Thêm `Bus` thủ công, ghi `E5` |
+| 9 | Bus/xe tải cao 3,0–3,4 m, hộp của tác giả khớp điểm LiDAR (L2 6205/6207, L3 72243) | `E3` `R_SIZE`/`R_COVERAGE` | Hộp đã trùng độ cao điểm (điểm cao 3,3–3,4 m); hạ h về 2,6 m làm hộp **thấp hơn vật thật** | Giữ nguyên kích thước; không kẹp theo khoảng Bảng 4.3 khi điểm LiDAR xác nhận |
+| 10 | Hộp có l/w "đảo" so với yaw nhưng ôm đúng cụm điểm (L2 6222) | `E3` `R_SIZE` (w = 4,14 m) | Nhìn BEV hộp phủ đúng vết xe; chỉ tên chiều bị đảo | Không đổi kích thước; ghi chú để K2 chuẩn hóa l/w + yaw |
+| 11 | Cyclist/Pedestrian nhỏ (l 0,85–1,0 m) sát lan can | `E3` | Không có bằng chứng để kéo dài thành 1,38 m; chưa phân biệt được người đi bộ dắt xe hay Cyclist | Giữ nguyên, chuyển K2/phân xử |
 
 ## Quy tắc rút ra cho guideline v1 (đề xuất)
 - `E7` cho xe chỉ thấy một mặt: không đủ để sửa hộp, cần đối chiếu camera.
 - Hướng xe (`E1` nặng): không tin PCA; xe ở y > 0 quay mặt về ego phải có yaw ≈ 270° (`4.71 rad`).
 - Hộp ma gần cây/bờ rào: luôn chiếu tâm hộp lên camera (`scripts/cam_project.py`) trước khi quyết.
+
+## Bài học về sửa tự động (đã gây lỗi và đã hoàn tác)
+- `scripts/refine_boxes.py` kẹp kích thước vào Bảng 4.3 và dời tâm theo điểm nhìn thấy làm nhãn **tệ hơn** trên Bus, Cyclist, xe nhìn đuôi. Chỉ phần hạ/nâng đáy hộp (E2) khi bánh xe nằm sau đáy hộp ≥ 0,25 m là có bằng chứng.
+- Quy tắc: mọi thay đổi kích thước, tâm, hướng phải có bằng chứng camera/LiDAR cho từng hộp; cờ `checks.py` chỉ là gợi ý.
