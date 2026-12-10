@@ -10,7 +10,7 @@ Dùng bí danh thống nhất với `schedule.csv` và `schedule_r2.csv`:
 - `Thinh` — Bùi Văn Thịnh (`buivanthinhtxt-del`)
 - `Hung` — Phạm Phú Nguyễn Hưng (`2A202604062`, `phamphunguyenhung`)
 - `Long` — Trần Nguyễn Phi Long (`2A202604058`, `CybevisKeishaa`)
-- `Hun` — Trần Thành Hùn (`2A202603247`, `Hung-1812`)
+- `Hun` — Trần Thành Hùng (`2A202603247`, `Hung-1812`)
 
 ## Phân công phần việc & vòng kiểm (T → K1 → K2)
 
