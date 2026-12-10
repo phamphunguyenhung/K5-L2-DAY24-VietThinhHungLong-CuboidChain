@@ -24,3 +24,18 @@ Căn cứ: đối chiếu LiDAR + ảnh camera trên `r1_L3_T.csv` và `r1_L2_K1
 ## Bài học về sửa tự động (đã gây lỗi và đã hoàn tác)
 - `scripts/refine_boxes.py` kẹp kích thước vào Bảng 4.3 và dời tâm theo điểm nhìn thấy làm nhãn **tệ hơn** trên Bus, Cyclist, xe nhìn đuôi. Chỉ phần hạ/nâng đáy hộp (E2) khi bánh xe nằm sau đáy hộp ≥ 0,25 m là có bằng chứng.
 - Quy tắc: mọi thay đổi kích thước, tâm, hướng phải có bằng chứng camera/LiDAR cho từng hộp; cờ `checks.py` chỉ là gợi ý.
+
+## Soi trước L4 K2 · 13 cờ trên 102 hộp
+
+Nguồn là `r1_L4_K1.csv`, kiểm bằng script v1 và ảnh chiếu camera. Các ghi chú dưới đây phục vụ lượt K2 của Việt.
+
+- **E6, 6010 ở s04f00:** cam07 thấy rõ người đi bộ ngay trong khung. Giữ hộp dù LiDAR không có điểm trong khung.
+- **E2, 8 cờ:** 5939 và 5948 lệch lần lượt khoảng 0,27 m và 0,24 m so với trung vị điểm nền gần hộp. 5946 lệch khoảng 0,297 m, sát ngưỡng, và cam05/cam09 có lan can che đáy. 5931, 5967, 5970, 5974 và 5978 có tối đa 7 điểm hỗ trợ gần mức nền mà script ước lượng. Cần xác nhận lại mặt đường cùng làn trước khi chỉnh.
+- **E1, 5971 ở s04f20:** trong cam06 hình chiếu hướng hộp chỉ về phía đèn hậu, nhưng khung chiếu chồng xe tiền cảnh. Ưu tiên xác nhận đúng xe trong CVAT trước khi đảo yaw. Hướng 5972 khớp đầu xe đỏ trong cam03. Xe tải 6021 bị xe khác che, cần thêm góc nhìn để kết luận.
+- **E7, 6026 ở s04f30:** Bus bị lan can che và điểm LiDAR chủ yếu nằm ở mặt hông. Giữ tâm cho đến khi có thêm bằng chứng.
+
+## Phiên bản bàn giao dùng để đối chiếu audit L3
+
+Các ID E6 `72181`, `72195`, `72196` đều có trong `r1_L3_T.csv` ở commit `ede0348`. Bản T về sau đã bỏ `72195` và `72196` ở `b814086`, rồi bỏ `72181` ở `31c8262`. Dùng bản T lịch sử để truy lại bằng chứng của Long. Báo cáo script trên bản T hiện tại ghi ba dòng này là ngoài tập đối chiếu.
+
+Audit K2 của L3 còn hai nhóm bốn dòng trùng cặp frame/ID và mã lỗi, một nhóm ghi Hung và một nhóm ghi Hun. Lịch ghi Hun ở K2, còn commit xuất snapshot do Hung tạo. Cần xác nhận người kiểm trước khi gộp các dòng. Khi tổng hợp số lỗi, tính một lần cho mỗi cặp frame/ID và mã lỗi.
