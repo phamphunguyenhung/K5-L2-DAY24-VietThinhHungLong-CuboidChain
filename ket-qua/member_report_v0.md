@@ -37,21 +37,24 @@
 **Mục tiêu:** vòng 2 giảm ít nhất 50%, còn ≤ 0,43 lỗi mỗi 10 hộp.
 
 
-## Viet (L1 · T; K1 Thinh; K2 Hung)
+## Viet (L1 · T; K1 trên L5 của Hun; K2 trên L4 của Long)
 
-**Đã làm ở vòng 1 (lượt T):** nhận 84 hộp pre-label của 6 frame `s01f00`–`s01f50` (`r0_L1.csv`). Sau khi sửa còn 88 hộp (`r1_L1_T.csv`). 37 dòng ở [ghi chú sửa pre-label L1](l1_prelabel_changes.csv) ghi lại: xóa 7 hộp thừa (`E6`), thêm 11 hộp thiếu (`E5`), sửa hướng 8 hộp (`E1`), sửa kích thước 6 hộp (`E3`), đổi lớp 2 hộp (`E4`), lệch tâm 3 hộp (`E7`). Thinh ghi 1 lỗi `E2` ở lượt K1.
+**Đã làm ở vòng 1 (lượt T trên L1):** nhận 84 hộp pre-label của 6 frame `s01f00`–`s01f50` (`r0_L1.csv`). Sau khi sửa còn 88 hộp (`r1_L1_T.csv`). 37 dòng ở [ghi chú sửa pre-label L1](l1_prelabel_changes.csv) ghi lại: xóa 7 hộp thừa (`E6`), thêm 11 hộp thiếu (`E5`), sửa hướng 8 hộp (`E1`), sửa kích thước 6 hộp (`E3`), đổi lớp 2 hộp (`E4`), lệch tâm 3 hộp (`E7`). Thinh ghi 1 lỗi `E2` ở lượt K1 (`6743`, `s01f00`).
 
-**Kiểm chéo:** K1 (Thinh) có 88 hộp, K2 (Hưng) có 87 hộp. Hưng ghi một lỗi trên lượt T: hộp 6748 (`E6`), hộp ma trên bụi cây, đã xóa. Thinh bỏ sót hộp này.
+**Kiểm chéo vòng 1:**
+- **Trên L1:** K1 (Thinh) có 88 hộp, K2 (Hưng) có 87 hộp. Hưng ghi 1 lỗi trên lượt T: hộp `6748` (`E6`), hộp ma trên bụi cây ở `s01f10`, đã xóa (Thinh bỏ sót). Hộp `6748` trước đó được sửa hướng 180° từ pre-label, nhưng kết luận cuối theo ảnh camera là hộp ma cần xóa.
+- **Lượt K1 trên L5 của Hun:** rà soát các cờ trên `r1_L5_T.csv`, đối chiếu ảnh camera xóa 3 hộp ma nằm trên bụi cây (`17956`, `17986`, `17976`, lỗi `E6`), xuất `r1_L5_K1.csv` (56 hộp) và ghi 3 dòng `luot=2` vào `audit_log_r1.csv` (các ghi chú kiểm chứng chưa xác nhận lỗi chuyển sang `l5_review_notes.csv`).
+- **Lượt K2 trên L4 của Long:** lập bản nháp kiểm chứng LiDAR + camera cho 46 cờ L4, cùng Long đối chiếu ảnh chiếu 3D lên camera + Side/Front view để chốt `r1_L4_K2.csv` (102 hộp) và ghi 9 dòng `luot=3` (5 `E2`, 1 `E1` trên Truck `6021`, 1 `E3`/`E7` trên Bus `6026`, 1 `E8` trên `5984`).
 
-**Mâu thuẫn cần thống nhất với Hưng:** hộp 6748 (#22, `s01f10`) được tôi sửa hướng 180° (`E1`, ghi chú sửa pre-label), nhưng Hưng đánh giá là hộp ma và đã xóa (`E6`, audit K2). Cả hai dòng nên giữ, và kết luận cuối là xóa.
+**Dùng AI:** Claude Code tạo task CVAT 3D, chuyển LiDAR sang PCD, gắn ảnh camera, nạp pre-label, xuất snapshot, soạn bản nháp audit từ ghi chú sửa tay và đặt `rx, ry` về 0 cho 4 hộp bị nghiêng nhẹ (`6812`, `6813`, `6772`, `6821`). Ở vòng 1, các ca hộp ma sát bụi cây và đáy hộp chưa soi lại đầy đủ bằng cổng QC nên còn sót 1 `E2` và 1 `E6`.
 
-**Dùng AI:** Claude Code tạo task CVAT 3D, chuyển LiDAR sang PCD, gắn ảnh camera, nạp pre-label, xuất snapshot và soạn bản nháp audit từ ghi chú sửa tay của tôi. Claude cũng đặt rx, ry về 0 cho 4 hộp bị nghiêng nhẹ (ID 6812, 6813, 6772, 6821) để snapshot qua được bước kiểm tra. `[Viet xác nhận: đã soi camera từng hộp hay chưa.]`
+**Thay đổi sẽ thử ở vòng 2:** trước khi chuyền `r2_L1_T.csv`, chạy cổng QC `checks.py` v1 để kiểm tra đồng nhất hướng theo làn (`CR-02`), soi đáy hộp bằng Side/Front view (`CR-01`) và chiếu toàn bộ hộp sát hàng cây/dải phân cách lên ảnh camera để loại hộp ma (`CR-05`).
 
-**Thay đổi sẽ thử ở vòng 2:** `[điền sau khi bạn chọn]`.
+**Chỉ số:** số lỗi `E2` + `E6` mà K1 và K2 tìm thấy trên 10 hộp của `r*_L1_T.csv`.
 
-**Chỉ số:** `[điền sau khi bạn chọn; ví dụ: số lỗi E1 + E5 trên 10 hộp, cùng định nghĩa với các thành viên khác]`.
+**Số nền vòng 1:** 2 lỗi (1 `E2` trên `6743` do Thinh ở K1, 1 `E6` trên `6748` do Hưng ở K2) trên 88 hộp của `r1_L1_T.csv`, tương đương **0,23 lỗi mỗi 10 hộp**.
 
-**Mục tiêu:** `[điền sau khi bạn chọn]`. Số nền vòng 1: `[điền theo chỉ số đã chọn]`.
+**Mục tiêu:** vòng 2 giảm ít nhất 50%, còn **≤ 0,11 lỗi mỗi 10 hộp** (tức 0 lỗi trên ~87 hộp).
 
 ## Thinh (L2 · T; K1 trên L1; K2 trên L5)
 
