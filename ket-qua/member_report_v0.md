@@ -1,16 +1,22 @@
 # Báo cáo thành viên v0
 
-## Long (L4)
+## Long (L4 · T; K1 trên L3 của Hung; K2 trên L2 của Thinh)
 
-**Đã làm ở vòng 1 (lượt T):** sửa pre-label 6 frame `s04f00`–`s04f50`, từ 81 hộp (`r0_L4.csv`) thành 102 hộp (`r1_L4_T.csv`): thêm 22 (`E5`), xóa 1 (`E6`), quay lại 9 hộp ngược đầu (`E1`), đổi lớp 2 (`E4`), chỉnh đáy 6 (`E2`) và chiều dài 4 (`E3`), bật `occluded` cho 33 (`E8`).
+**Đã làm ở vòng 1 (lượt T trên L4):** sửa pre-label 6 frame `s04f00`–`s04f50`, từ 81 hộp (`r0_L4.csv`) thành 102 hộp (`r1_L4_T.csv`): thêm 22 (`E5`), xóa 1 (`E6`), quay lại 9 hộp ngược đầu (`E1`), đổi lớp 2 (`E4`), chỉnh đáy 6 (`E2`) và chiều dài 4 (`E3`), bật `occluded` cho 33 (`E8`). Sau đó chạy hạ đáy 2 hộp `E2` (`5976`, `5980`) theo cờ K1 của Hun (`r1_L4_K1.csv`) và nạp bản sửa K2 cho 8 hộp (`r1_L4_K2.csv`, giữ nguyên 102 hộp) sau khi đối chiếu bản nháp của Viet bằng LiDAR + camera (5 `E2`, 1 `E1` ngược 180° trên Truck `6021`, 1 `E3`/`E7` trên Bus `6026`, 1 `E8` trên `5984`; loại trừ các cờ nhiễu `partial-visibility` và xác nhận `5984`, `5980`, `6010` là vật thật).
 
-**Dùng AI:** Claude Code đề xuất và nạp toàn bộ bản sửa lượt T vào CVAT. Đã kiểm lại bằng `checks.py` và ảnh chiếu camera do AI thực hiện. Long chưa soi tay từng hộp. Một số hộp thêm (xe ở xa, hộp bị che, người không có điểm LiDAR) là ước lượng, cần K1/K2 phân xử.
+**Đã làm ở lượt K1 (L3 của Hung):** kiểm `r1_L3_T.csv` bằng LiDAR và ảnh chiếu camera, xuất `r1_L3_K1.csv` (83 hộp) và ghi 31 dòng `luot=2` trong `audit_log_r1.csv` (thêm các vật bị sót `E5`, sửa hướng ngược `E1`, hạ đáy `E2`, sửa chiều dài `E3`, xóa hộp ma trên bụi cây/cột `E6`).
 
-**Thay đổi sẽ thử ở vòng 2:** trước khi chuyền, soi riêng hai việc trên từng frame: hướng đầu xe bằng camera cạnh bên (`E1`) và vật bị sót bên kia hàng rào, sau xe khác (`E5`).
+**Đã làm ở lượt K2 (L2 của Thinh):** kiểm `r1_L2_K1.csv` (75 hộp) bằng LiDAR và camera, xuất `r1_L2_K2.csv` (79 hộp) và ghi 15 dòng `luot=3` trong `audit_log_r1.csv`: thêm 6 vật bị sót (`E5`), xóa 2 hộp ma trên bụi cây (`E6`), sửa 5 ca hướng (`E1`), đổi lớp 1 (`E4`), chỉnh kích thước 1 (`E3`).
 
-**Chỉ số:** số lỗi `E1` + `E5` mà K1 và K2 tìm thấy trên 10 hộp của `r*_L4_T.csv`.
+**Dùng AI:** Claude Code / Antigravity hỗ trợ dựng ảnh chiếu camera, BEV, Side/Front view, đo LiDAR và nạp bản sửa vào CVAT/snapshot. Ở lượt T vòng 1 Long chưa soi tay kỹ toàn bộ đáy hộp và hướng xe làn ngược chiều nên còn sót 7 lỗi `E2` và 1 lỗi `E1` (180°). Ở lượt K2 đã đối chiếu trực tiếp cả ảnh chiếu 3D lên camera lẫn Side/Front view cho từng ca trước khi sửa.
 
-**Mục tiêu:** vòng 2 giảm ít nhất 50% so với vòng 1. Số nền vòng 1 điền sau khi có `audit_log_r1.csv`.
+**Thay đổi sẽ thử ở vòng 2:** trước khi chuyền `r2_L4_T.csv`, bắt buộc chạy cổng QC `ket-qua/checks.py` v1 (`R_DAY` + `R_HEADING`), soi Side/Front view đối chiếu mặt đường liền kề cùng làn (`CR-01`) để xử lý triệt để hộp lơ lửng > 0,30 m, và kiểm camera đèn pha/kính lái cho mọi xe ở làn ngược chiều (`CR-02`).
+
+**Chỉ số:** số lỗi `E1` + `E2` mà K1 và K2 tìm thấy trên 10 hộp của `r*_L4_T.csv`.
+
+**Số nền vòng 1:** 8 lỗi (7 `E2`: 2 ở K1 + 5 ở K2; 1 `E1` ở K2 trên Truck `6021`) trên 102 hộp của `r1_L4_T.csv`, tương đương **0,78 lỗi mỗi 10 hộp**.
+
+**Mục tiêu:** vòng 2 giảm ít nhất 50%, còn **≤ 0,39 lỗi mỗi 10 hộp**.
 
 ## Hung (L3 · T; K1 trên L2 của Thinh; K2 trên L3)
 
