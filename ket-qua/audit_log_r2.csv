@@ -2,3 +2,5 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 2,L2,s02f20,72291,Cyclist,Thinh,Long,2,E6,chinh,co,T,"Cờ R_SIZE (l=1,02 m); soi cam01 ở 15 m thấy xe máy đỗ trống trên vỉa hè không có người ngồi/đạp/dắt (không thỏa R-V1-01); xóa khỏi r2_L2_K1.",co
 2,L2,s02f20,72292,Cyclist,Thinh,Long,2,E6,chinh,co,T,"Cờ R_SIZE (l=0,85 m); soi cam01 ở 21 m thấy xe máy đỗ trống phủ bạt xanh cạnh thùng rác trên vỉa hè, không có người (không thỏa R-V1-01); xóa khỏi r2_L2_K1.",co
 2,L2,s02f20,72293,Cyclist,Thinh,Long,2,E6,chinh,co,T,"Cờ R_SIZE (l=0,85 m); soi cam01 ở 25 m thấy xe máy đỗ trống trên vỉa hè không có người (không thỏa R-V1-01); xóa khỏi r2_L2_K1.",co
+2,L5,s05f00,17908,Truck,Hun,Hun,1,E3,chinh,co,T,"Rộng hộp giảm từ 3.2323 m xuống 2.98 m; tâm căn nhẹ. Script còn cờ E1/R_YAW_PCA trên hộp này, không phải E3.",co
+2,L5,s05f10,17983,Truck,Hun,Hun,1,E3,chinh,khong,T,"Rộng hộp vẫn 3.2323 m; flags_r2_L5_T còn R_SIZE và R_COVERAGE. Chưa xử lý.",co
