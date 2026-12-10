@@ -29,3 +29,20 @@
 **Số nền vòng 1:** 6 lỗi `E1` (5 do Long ở K1, 1 do Hưng ở K2) trên 70 hộp, tức 0,86 lỗi mỗi 10 hộp.
 
 **Mục tiêu:** vòng 2 giảm ít nhất 50%, còn ≤ 0,43 lỗi mỗi 10 hộp.
+
+
+## Viet (L1 · T; K1 Thinh; K2 Hung)
+
+**Đã làm ở vòng 1 (lượt T):** nhận 84 hộp pre-label của 6 frame `s01f00`–`s01f50` (`r0_L1.csv`). Sau khi sửa còn 88 hộp (`r1_L1_T.csv`). Trong 39 dòng lỗi L1 trong audit, 37 dòng là lỗi trên pre-label (`PL`): xóa 7 hộp thừa (`E6`), thêm 11 hộp thiếu (`E5`), sửa hướng 8 hộp (`E1`), sửa kích thước 6 hộp (`E3`), đổi lớp 2 hộp (`E4`), lệch tâm 3 hộp (`E7`) và 1 dòng `E2` do Thinh ghi nhận trên lượt T.
+
+**Kiểm chéo:** K1 (Thinh) có 88 hộp, K2 (Hưng) có 87 hộp. Hưng ghi một lỗi trên lượt T: hộp 6748 (`E6`), hộp ma trên bụi cây, đã xóa. Thinh bỏ sót hộp này.
+
+**Mâu thuẫn cần thống nhất với Hưng:** hộp 6748 (#22, `s01f10`) được tôi sửa hướng 180° (`E1`, dòng 13), nhưng Hưng đánh giá là hộp ma và đã xóa (`E6`, dòng 84). Cả hai dòng nên giữ, và kết luận cuối là xóa.
+
+**Dùng AI:** Claude Code tạo task CVAT 3D, chuyển LiDAR sang PCD, gắn ảnh camera, nạp pre-label, xuất snapshot và soạn bản nháp audit từ ghi chú sửa tay của tôi. Claude cũng đặt rx, ry về 0 cho 4 hộp bị nghiêng nhẹ (ID 6812, 6813, 6772, 6821) để snapshot qua được bước kiểm tra. `[Viet xác nhận: đã soi camera từng hộp hay chưa.]`
+
+**Thay đổi sẽ thử ở vòng 2:** `[điền sau khi bạn chọn]`.
+
+**Chỉ số:** `[điền sau khi bạn chọn; ví dụ: số lỗi E1 + E5 trên 10 hộp, cùng định nghĩa với các thành viên khác]`.
+
+**Mục tiêu:** `[điền sau khi bạn chọn]`. Số nền vòng 1: `[điền theo chỉ số đã chọn]`.
