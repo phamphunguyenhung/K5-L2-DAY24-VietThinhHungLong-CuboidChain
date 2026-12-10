@@ -58,3 +58,21 @@
 **Thay đổi đề xuất cho vòng 2.** Kiểm tra đáy hộp bằng góc nhìn ngang và các điểm mặt đường cục bộ trước khi chuyền L2. Khi cờ script xuất hiện ở đoạn có dốc, lề hoặc vật che khuất, kiểm chứng trước khi hạ hoặc nâng hộp.
 
 **Chỉ số và mục tiêu.** Đếm lỗi `E2` được ghi nhận ở K1 và K2 trên mỗi 10 hộp của bản T cùng vòng. Số nền vòng 1 là 6 lỗi trên 76 hộp, tương đương 0,79 lỗi trên 10 hộp. Mục tiêu đề xuất cho vòng 2 là giảm ít nhất 50%, còn tối đa 0,39 lỗi trên 10 hộp khi làm tròn hai chữ số.
+
+## Hùng (L5 · T; K1 trên L4 của Long; K2 trên L3 của Hung)
+
+**Đã làm ở vòng 1 (lượt T trên L5):** làm 6 frame `s05f00`–`s05f50` từ gói có 88 hộp pre-label và xuất `r1_L5_T.csv`. K1 (Viet) ghi 11 nhận xét trong `audit_log_r1.csv`: 3 hộp nghi là hộp ma (`E6`), 2 hộp Truck có chiều rộng 3,23 m vượt ngưỡng 2,99 m (`E3`), và 6 nhận xét về tâm (`E7`). Trong đó 5 số đo lệch tâm dưới ngưỡng 0,30 m; hộp `17920` lệch 0,67 m nhưng cần kiểm lại trên CVAT. Các mục L5 hiện vẫn ghi `da_sua=khong`.
+
+**Đã làm ở lượt K1 (L4 của Long):** phát hiện và sửa hai lỗi đáy hộp `E2` tại `s04f20`, IDs `5976` và `5980`; đã xuất `r1_L4_K1.csv` và ghi audit.
+
+**Đã làm ở lượt K2 (L3 của Hung):** phát hiện bốn lỗi còn sót: xoay lại hộp `72220` (`E1`), xóa hai hộp ma `72240` và `72241` (`E6`), hạ hộp `72202` (`E2`). Đã xuất `r1_L3_K2.csv`. Cần kiểm tra cột `nguoi_kiem` trong audit: lịch phân công ghi K2 là Hun, nhưng các dòng L3 lượt 3 hiện ghi Hung.
+
+**Vai trò QC5:** cùng Viet và Long quét frame thiếu vật thể (`E5`), kiểm tra chéo mẫu cuboid và rà checklist trước khi nộp.
+
+**Thay đổi sẽ thử ở vòng 2:** khi rà hộp nghi nằm trên bụi cây, đối chiếu camera với LiDAR trước khi kết luận hộp ma; không dùng riêng số điểm LiDAR làm căn cứ xóa.
+
+**Chỉ số:** số hộp ma `E6` được xác nhận trên L5 T ở lượt kiểm chéo.
+
+**Số nền vòng 1:** 3 hộp `E6` được audit ghi nhận trên L5 T.
+
+**Mục tiêu:** vòng 2 giảm còn tối đa 1 hộp `E6` được xác nhận trên L5 T.
