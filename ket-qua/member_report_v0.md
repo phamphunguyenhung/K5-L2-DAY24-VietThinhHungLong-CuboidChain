@@ -59,7 +59,7 @@
 
 **Lượt K1 trên L1.** Hạ hộp Car `6743` ở `s01f00` khoảng 0,32 m theo 232 điểm LiDAR lân cận. Đã xuất snapshot K1 và ghi lỗi `E2`. Codex hỗ trợ phép đo, sửa trên snapshot và chạy lại luật kiểm đáy.
 
-**Chuẩn bị K2 trên L5.** Đối chiếu 27 cờ của bản T với LiDAR và camera. Hộp Cyclist `17956` ở `s05f30` trùng cột và dải cây. Chờ snapshot K1 của Việt để kiểm lại trên bản bàn giao.
+**Lượt K2 trên L5.** Đối chiếu 27 cờ của bản T với LiDAR và camera. Việt đã bỏ hộp Cyclist `17956` trùng cột và dải cây cùng hai hộp khác ở K1. Chạy lại trên bản bàn giao còn 22 cờ đã gặp trên bản T. Bản K2 giữ 56 hộp của K1. Ca `17976` có xe trắng trong hình chiếu cam09 nhưng thiếu bằng chứng độ sâu để khôi phục hộp đã bỏ.
 
 **Thay đổi đề xuất cho vòng 2.** Kiểm tra đáy hộp bằng góc nhìn ngang và các điểm mặt đường cục bộ trước khi chuyền L2. Khi cờ script xuất hiện ở đoạn có dốc, lề hoặc vật che khuất, kiểm chứng trước khi hạ hoặc nâng hộp.
 
