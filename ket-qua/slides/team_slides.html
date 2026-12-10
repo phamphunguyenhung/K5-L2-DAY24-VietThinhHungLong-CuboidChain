@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 24 · Việc cần làm của cả nhóm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root { --paper:#FBFBF8; --mist:#EEF1F6; --ink:#14213D; --soft:#4A5568; --blue:#1D4ED8; --amber:#B45309; --green:#047857; --line:#C9D1DE; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #D9DEE8; overflow: hidden; font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; padding: 128px 128px 160px; background: var(--paper); display: none; overflow: hidden; }
+.slide.alt { background: var(--mist); }
+.slide.on { display: block; }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: var(--ink); margin: 0; }
+h1 { font-size: 112px; font-weight: 700; line-height: 1.05; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.1; margin-bottom: 40px; }
+p { margin: 0; }
+.eyebrow { font-size: 28px; font-weight: 600; color: var(--blue); letter-spacing: 2px; margin-bottom: 28px; }
+.lead { font-size: 44px; line-height: 1.35; color: var(--soft); margin-top: 40px; }
+.foot { position: absolute; left: 128px; bottom: 64px; font-size: 24px; color: var(--soft); }
+.pg { position: absolute; right: 128px; bottom: 64px; font-size: 24px; color: var(--soft); }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 28px 32px; }
+.name { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+.txt { font-size: 28px; line-height: 1.38; color: var(--soft); }
+table { border-collapse: collapse; width: 100%; font-size: 32px; }
+th { text-align: left; font-size: 28px; color: var(--soft); font-weight: 600; padding: 12px 20px; border-bottom: 3px solid var(--ink); }
+td { padding: 16px 20px; border-bottom: 2px solid var(--line); background: #fff; }
+td.k { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; }
+.ok { color: var(--green); font-weight: 600; }
+.wait { color: var(--amber); font-weight: 600; }
+.rules { margin: 0; padding: 0; list-style: none; font-size: 38px; line-height: 1.35; color: var(--soft); counter-reset: r; }
+.rules li { counter-increment: r; margin-bottom: 26px; padding-left: 80px; position: relative; }
+.rules li::before { content: counter(r); position: absolute; left: 0; top: 4px; width: 52px; height: 52px; border-radius: 26px; background: var(--blue); color: var(--paper); font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 30px; text-align: center; line-height: 52px; }
+.rules b { color: var(--ink); }
+.cmd { font-family: Consolas, 'Courier New', monospace; font-size: 27px; line-height: 1.4; background: var(--ink); color: var(--paper); border-radius: 12px; padding: 18px 28px; margin-bottom: 8px; white-space: normal; word-break: break-all; }
+.cap { font-size: 28px; font-weight: 600; color: var(--ink); margin: 20px 0 10px; }
+#hint { position: fixed; right: 16px; bottom: 12px; font-size: 14px; color: #5B6577; font-family: Arial, sans-serif; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; background: none; height: auto; }
+  #stage { position: static; transform: none !important; width: 1920px; height: auto; }
+  .slide { display: block !important; position: relative; page-break-after: always; break-after: page; }
+  #hint { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide on" id="s1">
+  <p class="eyebrow">DAY 24 · CUBOID CHAIN · NHÓM VIETTHINHHUNGLONG · K5-L2</p>
+  <h1>Việc cần làm của cả nhóm ở vòng 1</h1>
+  <p class="lead">Trạng thái hiện tại, việc của từng người, quy tắc khi sửa nhãn và các lệnh để làm.</p>
+  <p class="foot">Cập nhật 17:27, ngày 10/12 · nhánh main · soạn bởi Hưng</p>
+  <p class="pg">1 / 5</p>
+</section>
+
+<section class="slide alt" id="s2">
+  <p class="eyebrow">TRẠNG THÁI</p>
+  <h2>Hai phần việc đã đủ T, K1 và K2</h2>
+  <table>
+    <tr><th style="width:26%">Phần việc</th><th>T (tác giả)</th><th>K1</th><th>K2</th></tr>
+    <tr><td class="k">L1 · Viet</td><td class="ok">xong</td><td class="ok">xong · Thịnh</td><td class="ok">xong · Hưng</td></tr>
+    <tr><td class="k">L2 · Thịnh</td><td class="ok">xong</td><td class="ok">xong · Hưng</td><td class="wait">chờ Long</td></tr>
+    <tr><td class="k">L3 · Hưng</td><td class="ok">xong</td><td class="ok">xong · Long</td><td class="ok">xong · Hưng (Hùng ghi audit)</td></tr>
+    <tr><td class="k">L4 · Long</td><td class="ok">xong</td><td class="ok">xong · Long thay Hùng</td><td class="wait">chờ Viet</td></tr>
+    <tr><td class="k">L5 · Hùng</td><td class="ok">xong</td><td class="wait">chờ Viet</td><td class="wait">chờ Thịnh</td></tr>
+  </table>
+  <p class="foot">Nguồn: ket-qua/snapshots và audit_log_r1.csv trên main · r0 của cả 5 phần việc đã có</p>
+  <p class="pg">2 / 5</p>
+</section>
+
+<section class="slide" id="s3">
+  <p class="eyebrow">AI LÀM GÌ TIẾP</p>
+  <h2>Việc tiếp theo của từng người</h2>
+  <div class="grid3">
+    <div class="card"><p class="name">Long</p><p class="txt">K2 trên L2 của Thịnh: xuất r1_L2_K2.csv, ghi audit với luot=3.</p></div>
+    <div class="card"><p class="name">Viet</p><p class="txt">K2 trên L4 của Long (r1_L4_K2.csv). K1 trên L5 của Hùng (r1_L5_K1.csv).</p></div>
+    <div class="card"><p class="name">Thịnh</p><p class="txt">K2 trên L5 sau khi Viet xong K1 (r1_L5_K2.csv). Điền MSSV của Viet và Thịnh vào TEAM.md.</p></div>
+    <div class="card"><p class="name">Hùng</p><p class="txt">Thống nhất với Hưng 4 dòng audit K2 của L3, đang có hai bản trùng nội dung. Viết phần mình trong member_report_v0.md.</p></div>
+    <div class="card"><p class="name">Hưng</p><p class="txt">guideline_v1 và cr_form, luật heading trong checks.py, script_report.md, present.pdf.</p></div>
+    <div class="card" style="background:var(--mist)"><p class="name" style="color:var(--ink)">Cả nhóm</p><p class="txt">Mỗi người ghi phần mình vào member_report_v0.md. Hiện mới có Long và Hưng.</p></div>
+  </div>
+  <p class="foot">K2 chỉ bắt đầu khi đã có snapshot K1 của phần việc đó trên main</p>
+  <p class="pg">3 / 5</p>
+</section>
+
+<section class="slide alt" id="s4">
+  <p class="eyebrow">QUY TẮC KHI SỬA NHÃN</p>
+  <h2>Sáu quy tắc rút ra từ vòng 1</h2>
+  <ol class="rules">
+    <li><b>Mọi hộp xóa, thêm, đảo hướng đều có bằng chứng</b> từ camera hoặc LiDAR. Cờ của checks.py chỉ là gợi ý.</li>
+    <li><b>Không kẹp kích thước theo Bảng 4.3</b> khi điểm LiDAR đã khớp hộp. Bus cao 3,3 m là đúng.</li>
+    <li><b>Cờ E7 trên xe chỉ thấy mặt đuôi là cờ nhiễu.</b> Đừng dời tâm theo điểm nhìn thấy.</li>
+    <li><b>Xe quay mặt về LiDAR có yaw ≈ 4,71 rad.</b> PCA không bắt được lỗi ngược 180°, chỉ camera bắt được.</li>
+    <li><b>r0 và snapshot T bất biến</b> sau khi chuyền. Sửa ở lượt K1 hoặc K2.</li>
+    <li><b>git pull trước khi push.</b> audit_log_r1.csv: cột luot chỉ là 2 hoặc 3, gộp dòng khi xung đột, không ghi đè.</li>
+  </ol>
+  <p class="foot">Chi tiết 11 trường hợp: ket-qua/edgecases.md</p>
+  <p class="pg">4 / 5</p>
+</section>
+
+<section class="slide" id="s5">
+  <p class="eyebrow">LỆNH ĐỂ LÀM</p>
+  <h2>Các lệnh dùng hằng ngày</h2>
+  <p class="cap">Kiểm cấu trúc snapshot và audit trước khi push</p>
+  <p class="cmd">python scripts/check_repo.py</p>
+  <p class="cap">Đếm cờ của một snapshot</p>
+  <p class="cmd">python ket-qua/checks.py ket-qua/snapshots/r1_L2_K1.csv --data-vf data/Data-VF</p>
+  <p class="cap">Chiếu một điểm lên camera để xem đó là vật gì</p>
+  <p class="cmd">python scripts/cam_project.py --frame s02f20 --data-vf data/Data-VF --pt x y z --out thu_muc</p>
+  <p class="cap">Xuất snapshot từ CVAT ngay sau khi lưu</p>
+  <p class="cmd">python scripts/export_snapshot.py --host http://localhost:8080 --user TEN --task ID --out ket-qua/snapshots/r1_L2_K2.csv</p>
+  <p class="foot">Mật khẩu CVAT đặt trong biến CVAT_PASSWORD, không ghi vào repo</p>
+  <p class="pg">5 / 5</p>
+</section>
+
+</div>
+<div id="hint">← → chuyển slide · F toàn màn hình · Ctrl+P xuất PDF</div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var stage = document.getElementById('stage');
+  var cur = 0;
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  function show(n) {
+    cur = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (el, i) { el.classList.toggle('on', i === cur); });
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') show(cur + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    }
+  });
+  document.addEventListener('click', function (e) { show(e.clientX < window.innerWidth / 3 ? cur - 1 : cur + 1); });
+  window.addEventListener('resize', fit);
+  fit();
+  var h = parseInt(location.hash.slice(1), 10);
+  show(isNaN(h) ? 0 : h - 1);
+})();
+</script>
+</body>
+</html>
