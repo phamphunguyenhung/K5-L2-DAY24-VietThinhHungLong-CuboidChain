@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 24 · Cuboid Chain — Công việc của Hưng (L3)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root { --paper:#FBFBF8; --mist:#EEF1F6; --ink:#14213D; --soft:#4A5568; --blue:#1D4ED8; --amber:#B45309; --line:#C9D1DE; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #D9DEE8; overflow: hidden; font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; padding: 128px 128px 160px; background: var(--paper); display: none; overflow: hidden; }
+.slide.alt { background: var(--mist); }
+.slide.on { display: block; }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: var(--ink); margin: 0; }
+h1 { font-size: 112px; font-weight: 700; line-height: 1.05; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.1; margin-bottom: 48px; }
+h3 { font-size: 44px; font-weight: 600; line-height: 1.15; }
+p { margin: 0; }
+.eyebrow { font-size: 28px; font-weight: 600; color: var(--blue); letter-spacing: 2px; margin-bottom: 32px; }
+.eyebrow.warn { color: var(--amber); }
+.lead { font-size: 44px; line-height: 1.35; color: var(--soft); margin-top: 40px; }
+.foot { position: absolute; left: 128px; bottom: 64px; font-size: 24px; color: var(--soft); }
+.pg { position: absolute; right: 128px; bottom: 64px; font-size: 24px; color: var(--soft); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.row { display: flex; flex-direction: row; }
+.col { display: flex; flex-direction: column; }
+.card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 36px 40px; }
+.card.alt { background: var(--mist); }
+.tag { font-size: 28px; font-weight: 600; color: var(--blue); margin-bottom: 8px; }
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1.1; }
+.txt { font-size: 30px; line-height: 1.4; color: var(--soft); }
+.step { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700; color: var(--paper); background: var(--blue); border-radius: 28px; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; }
+.code { font-size: 26px; font-weight: 600; color: var(--blue); margin-top: 16px; }
+.rule { border-top: 2px solid var(--line); margin: 24px 0; }
+.lab { font-size: 28px; font-weight: 600; margin-bottom: 16px; }
+.bad { border-left: 8px solid var(--amber); padding-left: 28px; }
+.good { border-left: 8px solid var(--blue); padding-left: 28px; }
+ul.items { margin: 0; padding-left: 36px; font-size: 32px; line-height: 1.4; color: var(--soft); }
+ul.items li { margin-bottom: 20px; }
+.panel { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 40px 48px; }
+.panel .tag { color: #DCE3F0; }
+.panel .txt { color: #DCE3F0; }
+.status { font-size: 30px; line-height: 1.4; background: var(--mist); border-radius: 12px; padding: 24px 32px; margin-top: 40px; }
+#hint { position: fixed; right: 16px; bottom: 12px; font-size: 14px; color: #5B6577; font-family: Arial, sans-serif; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; background: none; height: auto; }
+  #stage { position: static; transform: none !important; width: 1920px; height: auto; }
+  .slide { display: block !important; position: relative; page-break-after: always; break-after: page; }
+  #hint { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide on" id="s1">
+  <p class="eyebrow">DAY 24 · CUBOID CHAIN · NHÓM VIETTHINHHUNGLONG · K5-L2</p>
+  <h1>Gán và kiểm cuboid 3D bằng bằng chứng</h1>
+  <p class="lead">Công việc của Hưng ở vòng 1: tác giả phần L3, kiểm L2, kiểm L1 và L3.</p>
+  <p class="foot">Phạm Phú Nguyễn Hưng · Guideline và Script lead</p>
+  <p class="pg">1 / 5</p>
+</section>
+
+<section class="slide alt" id="s2">
+  <p class="eyebrow">VIỆC ĐÃ LÀM · VÒNG 1</p>
+  <h2>Bốn lượt kiểm, mỗi thay đổi có số đo</h2>
+  <div class="grid2">
+    <div class="card row" style="gap:32px">
+      <div class="col" style="width:300px"><p class="tag">T · tác giả L3</p><p class="num">70 → 68</p></div>
+      <p class="txt" style="width:404px">Thêm 5 hộp bị sót, xóa 7 hộp ma trên bụi cây và lan can, đảo hướng 2 xe, hạ 11 hộp lơ lửng.</p>
+    </div>
+    <div class="card row" style="gap:32px">
+      <div class="col" style="width:300px"><p class="tag">K1 · L2 của Thịnh</p><p class="num">7 sửa</p></div>
+      <p class="txt" style="width:404px">Xóa 1 hộp ma và hạ 6 hộp lơ lửng. 69 hộp còn lại giữ nguyên vì chưa có bằng chứng sai.</p>
+    </div>
+    <div class="card row" style="gap:32px">
+      <div class="col" style="width:300px"><p class="tag">K2 · L3 sau Long</p><p class="num">15 + 4</p></div>
+      <p class="txt" style="width:404px">Soi cả 15 hộp Long thêm, giữ hết. Sửa 4 chỗ K1 bỏ sót: 1 xe ngược hướng, 2 hộp ma, 1 hộp lơ lửng.</p>
+    </div>
+    <div class="card row" style="gap:32px">
+      <div class="col" style="width:300px"><p class="tag">K2 · L1 của Viet</p><p class="num">1 hộp</p></div>
+      <p class="txt" style="width:404px">Xóa 1 hộp ma trên bụi cây mà K1 bỏ sót. Các cờ còn lại của checks.py là cờ nhiễu.</p>
+    </div>
+  </div>
+  <p class="foot">Số liệu lấy từ r0_L3, r1_L3_T, r1_L2_K1, r1_L3_K2, r1_L1_K2 và audit_log_r1.csv</p>
+  <p class="pg">2 / 5</p>
+</section>
+
+<section class="slide" id="s3">
+  <p class="eyebrow">CÁCH LÀM</p>
+  <h2>Mỗi hộp sửa đều đi qua ba bước</h2>
+  <div class="grid3">
+    <div class="col"><div class="row" style="align-items:center;gap:20px"><div class="step">1</div><h3>LiDAR</h3></div><p class="txt" style="margin-top:16px">Ảnh BEV và số điểm dưới đáy hộp cho biết hộp lơ lửng hay ôm đúng vật.</p><p class="code">bev_scene.py</p></div>
+    <div class="col"><div class="row" style="align-items:center;gap:20px"><div class="step">2</div><h3>Camera</h3></div><p class="txt" style="margin-top:16px">Chiếu tâm hộp lên 7 camera để thấy đó là xe, người hay bụi cây.</p><p class="code">cam_project.py</p></div>
+    <div class="col"><div class="row" style="align-items:center;gap:20px"><div class="step">3</div><h3>Quyết định</h3></div><p class="txt" style="margin-top:16px">Giữ, xóa, đảo hướng hoặc hạ đáy, rồi ghi một dòng audit kèm số đo.</p><p class="code">audit_log_r1.csv</p></div>
+  </div>
+  <div class="rule"></div>
+  <p class="lab">Ba ca điển hình trên L3</p>
+  <div class="grid3">
+    <div class="card alt" style="padding:28px 40px"><p class="tag">Bus bị bỏ sót · s03f30</p><p class="txt">Xe buýt 12,2 m đậu sát xe ego, chưa có hộp. Thêm thủ công (E5).</p></div>
+    <div class="card alt" style="padding:28px 40px"><p class="tag">Hộp ma · 7 hộp</p><p class="txt">Điểm nằm trên bụi cây hoặc lan can, camera không thấy xe. Xóa (E6).</p></div>
+    <div class="card alt" style="padding:28px 40px"><p class="tag">Xe ngược 180° · 2 xe</p><p class="txt">Xe quay mặt về LiDAR nhưng hộp hướng ngược. Đảo hướng (E1).</p></div>
+  </div>
+  <p class="foot">Dữ liệu: Data-VF, 7 camera mỗi frame, LiDAR trong bán kính 50 m</p>
+  <p class="pg">3 / 5</p>
+</section>
+
+<section class="slide alt" id="s4">
+  <p class="eyebrow warn">BÀI HỌC</p>
+  <h2>Tự sửa làm nhãn tệ hơn, nên đã hoàn tác</h2>
+  <div class="grid2">
+    <div class="bad">
+      <p class="lab" style="color:var(--amber)">Đã sai</p>
+      <ul class="items">
+        <li>Công cụ tự sửa kẹp kích thước vào Bảng 4.3: Bus cao 3,3 m bị hạ còn 2,6 m.</li>
+        <li>Cyclist bị hạ cao xuống 1,2–1,35 m và kéo dài không có bằng chứng.</li>
+        <li>Merge của nhóm ghi đè audit log, mất 31 dòng của Long và 7 dòng của Hưng.</li>
+      </ul>
+    </div>
+    <div class="good">
+      <p class="lab" style="color:var(--blue)">Đã làm</p>
+      <ul class="items">
+        <li>Hoàn tác về hộp gốc. Chỉ giữ 6 sửa có điểm LiDAR chứng minh.</li>
+        <li>Khôi phục audit log bằng cách gộp theo dòng, không mất dòng nào.</li>
+        <li>Ghi 11 edge case vào edgecases.md để nhóm không lặp lại.</li>
+        <li>Thêm check_repo.py để cả nhóm kiểm snapshot và audit.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot">Cờ của checks.py chỉ là gợi ý: nhiều cờ E7 là xe chỉ thấy mặt đuôi</p>
+  <p class="pg">4 / 5</p>
+</section>
+
+<section class="slide" id="s5">
+  <p class="eyebrow">VÒNG 2 · KẾ HOẠCH</p>
+  <h2>Chặn lỗi ngược hướng từ máy tác giả</h2>
+  <div class="row" style="gap:48px">
+    <div class="panel" style="width:760px">
+      <p class="tag">Chỉ số E1 mỗi 10 hộp</p>
+      <p class="num" style="font-size:80px">0,86 → ≤ 0,43</p>
+      <p class="txt" style="margin-top:20px">Vòng 1 có 6 lỗi E1 trên 70 hộp của L3. Mục tiêu vòng 2: giảm ít nhất một nửa.</p>
+    </div>
+    <div style="width:856px">
+      <ul class="items">
+        <li><b>Thêm luật heading</b> vào checks.py để bắt xe ngược 180°.</li>
+        <li><b>Soi camera</b> hướng đầu mọi xe ở làn ngược chiều trước khi chuyền.</li>
+        <li><b>Giữ snapshot T bất biến</b> sau khi chuyền sang K1.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="status">Nhóm có 2 trên 5 phần việc đủ chuỗi T → K1 → K2 (L1, L3). Còn chờ: K2 của L2 và L4, K1 và K2 của L5.</p>
+  <p class="foot">Vòng 2 giữ nguyên tác giả và frame, đổi chỗ K1 và K2</p>
+  <p class="pg">5 / 5</p>
+</section>
+
+</div>
+<div id="hint">← → chuyển slide · F toàn màn hình · Ctrl+P xuất PDF</div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var stage = document.getElementById('stage');
+  var cur = 0;
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  function show(n) {
+    cur = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (el, i) { el.classList.toggle('on', i === cur); });
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') show(cur + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    }
+  });
+  document.addEventListener('click', function (e) { show(e.clientX < window.innerWidth / 3 ? cur - 1 : cur + 1); });
+  window.addEventListener('resize', fit);
+  fit();
+  var h = parseInt(location.hash.slice(1), 10);
+  show(isNaN(h) ? 0 : h - 1);
+})();
+</script>
+</body>
+</html>
