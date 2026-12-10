@@ -27,3 +27,25 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L3,s03f50,72236,Cyclist,Hung,Long,2,E6,chinh,co,T,"Điểm là cột biển báo và bụi cây; xóa (AI soi, độ chắc cao)"
 1,L3,s03f50,72237,Cyclist,Hung,Long,2,E6,chinh,co,T,"Điểm là thân cây trên thảm cỏ; xóa (AI soi, độ chắc cao)"
 1,L3,s03f50,72238,Car,Hung,Long,2,E1,nang,co,T,"Cùng làn cùng chiều (-y) nhưng yaw 92; camera chỉ thấy nóc (AI soi, độ chắc vừa)"
+1,L2,s02f00,6131,Car,Thinh,Hung,2,E6,chinh,co,T,"Hộp ma Car tại (12.2; 11.0); cam05 chỉ thấy hàng cây/hàng rào, không có xe; xóa"
+1,L2,s02f00,6205,Bus,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: h 3.40->2.57 m; kéo về khoảng chuẩn (checks R_SIZE)
+1,L2,s02f10,6140,Car,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.35 m so với mặt đường (đáy -1.52 -> -1.87); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f10,6148,Car,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.66 m so với mặt đường (đáy -1.23 -> -1.89); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f10,6207,Bus,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: h 3.06->2.61 m; kéo về khoảng chuẩn (checks R_SIZE)
+1,L2,s02f20,6156,Car,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.34 m so với mặt đường (đáy -1.63 -> -1.97); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f20,6158,Car,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.35 m so với mặt đường (đáy -1.62 -> -1.96); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f20,6160,Car,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.33 m so với mặt đường (đáy -1.65 -> -1.98); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f20,6163,Car,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.44 m so với mặt đường (đáy -1.49 -> -1.93); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f20,6165,Cyclist,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: l 0.49->1.38; w 1.78->1.71 m; kéo về khoảng chuẩn (checks R_SIZE)
+1,L2,s02f20,6167,Cyclist,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: h 1.75->1.21 m; kéo về khoảng chuẩn (checks R_SIZE)
+1,L2,s02f20,6167,Cyclist,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.64 m so với mặt đường (đáy -1.51 -> -2.15); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f20,6214,Cyclist,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: l 1.02->1.38 m; kéo về khoảng chuẩn (checks R_SIZE)
+1,L2,s02f20,6215,Cyclist,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: l 0.85->1.38 m; kéo về khoảng chuẩn (checks R_SIZE)
+1,L2,s02f20,6216,Cyclist,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: l 0.85->1.38 m; kéo về khoảng chuẩn (checks R_SIZE)
+1,L2,s02f30,6168,Car,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.47 m so với mặt đường (đáy -1.62 -> -2.09); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f30,6174,Car,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.32 m so với mặt đường (đáy -1.79 -> -2.12); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f30,6178,Car,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp lơ lửng 0.83 m so với mặt đường (đáy -1.24 -> -2.07); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f40,6218,Car,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: l 6.20->6.08; w 2.47->2.40 m; kéo về khoảng chuẩn (checks R_SIZE)
+1,L2,s02f50,6204,Cyclist,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: h 1.82->1.35 m; kéo về khoảng chuẩn (checks R_SIZE)
+1,L2,s02f50,6204,Cyclist,Thinh,Hung,2,E2,chinh,co,T,"Đáy hộp chìm 0.44 m so với mặt đường (đáy -2.29 -> -1.85); hạ/nâng nguyên khối, soi Side/Front (checks R_DAY)"
+1,L2,s02f50,6222,Truck,Thinh,Hung,2,E3,chinh,co,T,Kích thước ngoài Bảng 4.3 ±15%: w 4.14->2.97 m; kéo về khoảng chuẩn (checks R_SIZE)
