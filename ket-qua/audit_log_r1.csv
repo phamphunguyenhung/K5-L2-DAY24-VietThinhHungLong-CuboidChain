@@ -41,3 +41,4 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L3,s03f20,72220,Car,Hung,Long,2,E2,chinh,co,T,"Đáy cao hơn mặt đường 0.49 m, đã hạ (AI soi, độ chắc vừa)"
 1,L4,s04f20,5976,Car,Long,Hun,2,E2,chinh,co,T,"Đáy cao hơn mặt đường 0,31 m; theo cờ R_DAY trong flags_r1_L4_T.csv của Hun, Long hạ đáy (AI hỗ trợ đo và sửa)"
 1,L4,s04f20,5980,Car,Long,Hun,2,E2,chinh,co,T,"Đáy cao hơn mặt đường 0,43 m; theo cờ R_DAY trong flags_r1_L4_T.csv của Hun, Long hạ đáy (AI hỗ trợ đo và sửa)"
+1,L1,s01f00,6743,Car,Viet,Thinh,2,E2,chinh,co,T,"Đáy cao hơn mặt đường 0,32 m theo 232 điểm LiDAR lân cận; hạ nguyên hộp trên snapshot K1 (AI hỗ trợ đo và sửa)."
