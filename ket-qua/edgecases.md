@@ -1,0 +1,19 @@
+# Edge case · cờ `checks.py` không phải lỗi nhãn (L2 K1, L3 T · vòng 1)
+
+Căn cứ: đối chiếu LiDAR + ảnh camera trên `r1_L3_T.csv` và `r1_L2_K1.csv`. Mọi hộp dưới đây **giữ nguyên** dù `checks.py` còn báo cờ.
+
+| # | Tình huống | Cờ báo | Vì sao không sửa | Cách xử lý |
+|---|---|---|---|---|
+| 1 | Xe chỉ thấy mặt đuôi/mặt hông (cung điểm ở mép gần LiDAR) | `E7` `R_CENTER` (khoảng 20 hộp/snapshot) | Dời tâm theo điểm nhìn thấy làm hộp lệch về phía LiDAR. Hộp gốc có mép gần khớp cung điểm nên đúng hơn (R-V0-05: vật lớn chỉ có điểm ở mặt gần) | Giữ hộp, ghi `ghi_chu` "partial-visibility". Chỉ dời tâm khi điểm phủ ≥ 80% chiều dài/rộng |
+| 2 | Xe ở xa 36–42 m, ít hơn 5 điểm nhưng thấy rõ trên camera | `E6` `R_PTS` (L3 72220, L2 72304) | R-V0-07 chỉ coi là hộp ma khi vừa ít điểm vừa không thấy vật trên camera | Giữ hộp |
+| 3 | Đuôi xe cho cung điểm cong, PCA ra trục sai | `E1` `R_YAW_PCA` (L3 72194) | PCA đối xứng 180° và nhầm trên cung điểm. Hướng đã xác nhận bằng đèn pha/kính lái trên camera | Giữ hộp; hướng lấy từ camera |
+| 4 | Cyclist sát lan can/bụi cây, camera bị xe gần che (L2 72288, 72293) | `E1` `R_YAW_PCA` | Chưa đủ bằng chứng để đổi hướng hoặc xóa | Giữ nguyên, chuyển K2/phân xử (`ambiguous_pending=yes` theo R-V0-08) |
+| 5 | Xe quay đầu về phía LiDAR bị gán ngược 180° (L3 72194, 72220) | **không có cờ** | PCA không phân biệt đầu/đuôi nên không bắt được E1 nặng | Bắt buộc soi camera cho mọi xe ở làn ngược chiều; đã đảo yaw +π |
+| 6 | Cụm điểm nằm trong hàng cây/dải cây ven đường có hình dáng xe (L3 72195, 72196, 72240; L2 72247) | thường chỉ `E2`/`E7` | Cờ hình học không chứng minh được hộp ma; camera mới cho thấy không có xe | Xóa hộp, ghi `E6` |
+| 7 | Cụm điểm sát bờ rào/vách trạm (L3 s03f30: 72225, 72226 là Cyclist giả) | `E3`/`E7` | Trụ, vách trạm xe buýt và hàng cây có tỉ lệ giống Cyclist | Xóa hộp, ghi `E6` |
+| 8 | Xe buýt đỗ sát xe ego chỉ lộ một mặt (L3 s03f30) | không (thiếu hộp) | Pre-label bỏ sót, nằm trong cụm điểm lớn gần LiDAR | Thêm `Bus` thủ công, ghi `E5` |
+
+## Quy tắc rút ra cho guideline v1 (đề xuất)
+- `E7` cho xe chỉ thấy một mặt: không đủ để sửa hộp, cần đối chiếu camera.
+- Hướng xe (`E1` nặng): không tin PCA; xe ở y > 0 quay mặt về ego phải có yaw ≈ 270° (`4.71 rad`).
+- Hộp ma gần cây/bờ rào: luôn chiếu tâm hộp lên camera (`scripts/cam_project.py`) trước khi quyết.

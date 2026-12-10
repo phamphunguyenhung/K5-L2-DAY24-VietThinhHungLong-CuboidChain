@@ -39,6 +39,25 @@ with make_client(a.host, credentials=(a.user, os.environ["CVAT_PASSWORD"])) as c
             points=[f["x"], f["y"], z, 0, 0, f["yaw"], f["l"], f["w"], f["h"]] + [0] * 7,
             occluded=bool(f.get("occluded", 0)), outside=False, z_order=0, rotation=0, group=0,
             source="manual", attributes=[]))
+    upd = []
+    for g in fixes.get("ground", []):  # lower/raise box so its bottom touches the local road surface (E2)
+        s = next(s for s in ann.shapes if s.id == g["id"] and names[s.frame] == g["frame"])
+        pts = checks.load_points(a.data_vf, g["frame"])
+        x, y, z, rx, ry, yaw, l, w, h = s.points[:9]
+        box = {"x": x, "y": y, "z": z, "l": l, "w": w, "h": h, "yaw": yaw, "id": str(s.id)}
+        gz = checks.Context(pts, [box]).ground_z(box)
+        if gz is None:
+            print("skip ground (no data)", g); continue
+        nz = gz + h / 2
+        print("ground", g["frame"], s.id, "z %.2f -> %.2f" % (z, nz))
+        pp = list(s.points); pp[2] = nz
+        upd.append(models.LabeledShapeRequest(id=s.id, type="cuboid", frame=s.frame, label_id=s.label_id, points=pp,
+            occluded=s.occluded, outside=False, z_order=0, rotation=0, group=0, source="manual", attributes=[]))
+    for g in fixes.get("set", []):  # absolute geometry from refine_boxes.py (x,y,z,l,w,h,yaw)
+        sh = next(sh for sh in ann.shapes if sh.id == g["id"] and names[sh.frame] == g["frame"])
+        pp = list(sh.points); pp[0], pp[1], pp[2], pp[5], pp[6], pp[7], pp[8] = g["x"], g["y"], g["z"], g["yaw"], g["l"], g["w"], g["h"]
+        upd.append(models.LabeledShapeRequest(id=sh.id, type="cuboid", frame=sh.frame, label_id=sh.label_id, points=pp,
+            occluded=sh.occluded, outside=False, z_order=0, rotation=0, group=0, source="manual", attributes=[]))
     dele = []
     for d in fixes.get("delete", []):
         s = next(s for s in ann.shapes if s.id == d["id"] and names[s.frame] == d["frame"])
@@ -47,6 +66,8 @@ with make_client(a.host, credentials=(a.user, os.environ["CVAT_PASSWORD"])) as c
             occluded=s.occluded, outside=False, z_order=0, rotation=0, group=0, source=s.source, attributes=[]))
     if a.dry_run:
         print("dry-run, nothing sent"); raise SystemExit
+    if upd:
+        task.update_annotations(models.PatchedLabeledDataRequest(shapes=upd), action=PatchAction.UPDATE)
     if new:
         task.update_annotations(models.PatchedLabeledDataRequest(shapes=new), action=PatchAction.CREATE)
     if dele:
