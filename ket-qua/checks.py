@@ -224,14 +224,31 @@ def rule_yaw_pca(box, ctx):
     return ["E1"] if axial_diff > math.radians(30.0) else []
 
 
+def rule_heading(box, ctx):
+    """R_HEADING (E1): Same-lane vehicle heading conflict (> 135 deg) suggesting 180-deg flip."""
+    if box["cls"] not in {"Car", "Truck", "Bus"} or box["l"] < 1.5 * box["w"]:
+        return []
+    cos_y, sin_y = math.cos(box["yaw"]), math.sin(box["yaw"])
+    for other in ctx.boxes:
+        if other["id"] == box["id"] or other["cls"] not in {"Car", "Truck", "Bus"}:
+            continue
+        dx, dy = other["x"] - box["x"], other["y"] - box["y"]
+        du = dx * cos_y + dy * sin_y
+        dv = -dx * sin_y + dy * cos_y
+        if abs(dv) <= 2.2 and 1.5 <= abs(du) <= 25.0:
+            dyaw = abs((other["yaw"] - box["yaw"] + math.pi) % (2.0 * math.pi) - math.pi)
+            if dyaw > math.radians(135.0):
+                return ["E1"]
+    return []
+
+
 def rule_center(box, ctx):
     """R_CENTER (E7): Cuboid center severely offset from interior non-ground point cloud.
 
-    Accounts for single-sided LiDAR visibility on large vehicles by requiring:
+    Accounts for single-sided LiDAR visibility on large vehicles (CR-03 / edgecases.md):
     - Small objects (Pedestrian/Cyclist): median offset > 0.35 m with >= 8 points.
-    - Vehicles: >= 15 non-ground points AND either (a) lateral mid-span offset > 0.38 m
-      when points span >= 35% of width, or (b) longitudinal mid-span offset > 0.55 m
-      when points span >= 45% of length.
+    - Vehicles: >= 15 non-ground points AND >= 75% span coverage on that axis
+      with lateral mid-span offset > 0.38 m or longitudinal mid-span offset > 0.55 m.
     """
     u, v, z = ctx.points_in_box_local(box)
     bottom = box["z"] - box["h"] / 2.0
@@ -250,9 +267,9 @@ def rule_center(box, ctx):
     v_lo, v_hi = float(np.percentile(va, 5)), float(np.percentile(va, 95))
     u_span, v_span = u_hi - u_lo, v_hi - v_lo
     u_mid, v_mid = (u_lo + u_hi) / 2.0, (v_lo + v_hi) / 2.0
-    if v_span >= 0.35 * box["w"] and abs(v_mid) > 0.38:
+    if v_span >= 0.75 * box["w"] and abs(v_mid) > 0.38:
         return ["E7"]
-    if u_span >= 0.45 * box["l"] and abs(u_mid) > 0.55:
+    if u_span >= 0.75 * box["l"] and abs(u_mid) > 0.55:
         return ["E7"]
     return []
 
