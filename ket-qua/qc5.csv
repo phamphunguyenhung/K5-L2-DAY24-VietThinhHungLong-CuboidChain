@@ -1,0 +1,66 @@
+qc_id,lat,frame,box_id,class,dist_m,dung_sai,ma_loi,muc,rule_id,ambiguous_pending,ghi_chu
+QC-001,L1,s01f00,72425,Bus,33.3,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-002,L1,s01f00,72421,Cyclist,30.8,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-003,L1,s01f10,72441,Bus,46.4,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-004,L1,s01f10,72437,Cyclist,44.9,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-005,L1,s01f20,72453,Bus,17.5,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-006,L1,s01f20,72448,Car,47.3,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-007,L1,s01f30,72464,Truck,30.9,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-008,L1,s01f30,72463,Cyclist,32.4,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-009,L1,s01f40,72476,Cyclist,41.9,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-010,L1,s01f40,72469,Car,45.0,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-011,L1,s01f50,72488,Car,37.2,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-012,L1,s01f50,72491,Car,34.2,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-013,L1,s01f30,72462,Cyclist,31.8,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L1
+QC-014,L2,s02f00,6192,Car,41.4,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-015,L2,s02f00,72253,Bus,9.3,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-016,L2,s02f10,72271,Bus,39.9,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-017,L2,s02f10,6193,Car,41.6,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-018,L2,s02f20,72294,Car,44.4,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-019,L2,s02f20,72285,Car,42.5,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-020,L2,s02f30,72302,Car,45.5,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-021,L2,s02f30,72303,Car,42.9,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-022,L2,s02f40,72314,Pedestrian,37.3,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-023,L2,s02f40,6197,Car,49.7,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-024,L2,s02f50,72320,Car,48.9,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-025,L2,s02f50,72322,Car,36.5,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-026,L2,s02f10,72274,Pedestrian,34.2,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L2 (v1), khớp R-V1-01..08"
+QC-027,L3,s03f00,72334,Cyclist,35.0,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-028,L3,s03f00,72336,Truck,23.5,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-029,L3,s03f10,72350,Truck,19.3,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-030,L3,s03f10,72345,Car,39.2,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-031,L3,s03f20,72379,Truck,25.7,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-032,L3,s03f20,72372,Car,48.3,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-033,L3,s03f30,72388,Bus,9.3,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-034,L3,s03f30,72387,Car,33.5,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-035,L3,s03f40,72391,Car,34.2,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-036,L3,s03f40,72393,Cyclist,25.8,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-037,L3,s03f50,72399,Car,39.2,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-038,L3,s03f50,72400,Cyclist,25.4,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-039,L3,s03f20,72369,Car,46.0,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L3 (v1), khớp R-V1-01..08"
+QC-040,L4,s04f00,6014,Car,46.3,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-041,L4,s04f00,5934,Car,35.6,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-042,L4,s04f10,6015,Bus,27.6,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-043,L4,s04f10,5954,Car,46.0,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-044,L4,s04f20,6021,Truck,23.4,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-045,L4,s04f20,6025,Car,48.5,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-046,L4,s04f30,6026,Bus,16.3,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-047,L4,s04f30,5991,Car,48.8,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-048,L4,s04f40,6001,Car,37.2,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-049,L4,s04f40,6000,Car,48.4,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-050,L4,s04f50,6008,Car,40.3,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-051,L4,s04f50,6007,Car,32.5,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-052,L4,s04f20,5968,Car,48.3,dat,,,R-V1-01..08,no,"Đã kiểm trực tiếp LiDAR + camera L4 (v1), khớp R-V1-01..08"
+QC-053,L5,s05f00,17908,Truck,9.5,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-054,L5,s05f00,17902,Car,31.3,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-055,L5,s05f10,17930,Cyclist,43.0,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-056,L5,s05f10,17983,Truck,22.0,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-057,L5,s05f20,17935,Car,36.7,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-058,L5,s05f20,17936,Car,34.0,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-059,L5,s05f30,17960,Pedestrian,33.5,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-060,L5,s05f30,17957,Car,38.3,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-061,L5,s05f40,17987,Bus,10.2,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-062,L5,s05f40,17964,Car,33.6,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-063,L5,s05f50,17981,Car,4.7,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-064,L5,s05f10,17922,Car,45.6,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5
+QC-065,L5,s05f10,17926,Car,42.5,dat,,,R-V1-01..08,no,Đã kiểm hình học/hướng/kích thước v1 (0 cờ R_SIZE/R_DUP/R_HEADING) và kế thừa K2 vòng 1 L5

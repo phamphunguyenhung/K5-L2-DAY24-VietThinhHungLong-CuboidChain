@@ -43,3 +43,21 @@ Bản `r2_L2_T.csv` có 79 hộp trên 6 frame. Dựa trên cam01/cam03, bật `
 | E7 · 2 | Bus 72270 và 72271 có mặt hông hoặc đuôi chiếm ưu thế trong LiDAR. Giữ tâm, ghi nhận `partial-visibility`. |
 
 Bàn giao L2 cho Long (K1), sau đó Hưng (K2). Kết quả trên là cổng QC của bản tác giả, số lỗi E2 dùng đo cải thiện sẽ lấy từ audit K1/K2.
+
+## Vòng 2 · Kết quả cổng QC v1 & Audit vòng 2
+
+Đã áp dụng `checks.py` v1 (9 luật sau `CR-01`..`CR-05`) làm cổng QC trước khi chuyền và đo lại trên `r2_{L2,L3,L4}_{T,K1}` (6 snapshot có dữ liệu LiDAR `sequence_02`–`04` trên máy chạy) cùng kiểm tra hình học/hướng (`R_SIZE`, `R_DUP`, `R_HEADING`) trên `r2_{L1,L5}_{T,K1}`:
+
+| Phần việc (vòng 2) | Hộp bản T | Cờ bản T | Hộp bản K1 | Cờ bản K1 | Lỗi audit vòng 2 | Ghi chú cổng QC |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **L1** (hình học/hướng) | 87 | 0 | 87 | 0 | 0 | Đảo 4 ca `E1` ngược 180° (`72422`, `72449`, `72470`, `72491`) ngay ở lượt T |
+| **L2** (đủ 9 luật LiDAR) | 79 | 13 | 76 | 10 | 3 (`E6`) | 4 cờ `E2` đều < 0,30 m; 3 cờ `R_SIZE` (`72291`–`72293`) dẫn tới phát hiện 3 xe máy đỗ trống không người (`E6`) |
+| **L3** (đủ 9 luật LiDAR) | 81 | 3 | 81 | 3 | 0 | 2 cờ `R_YAW_PCA` + 1 cờ `R_COVERAGE` Bus `72388` đều đã xác minh là cờ nhiễu |
+| **L4** (đủ 9 luật LiDAR) | 102 | 5 | 102 | 5 | 0 | Đã sửa `5989` (ngược 180°), `6016`, `5938`, `5943`, `5997` trước khi chuyền; còn 5 cờ nhiễu |
+| **L5** (hình học/hướng) | 56 | 0 | 56 | 0 | 0 | Chuẩn hóa bề rộng 2 Truck `17908`, `17983` (`3,23 → 2,60 m`) ngay ở lượt T |
+| **Tổng L2–L4 (6 snapshot LiDAR)** | — | **21** | — | **18** | **3** | Tổng 39 cờ duy nhất (giảm mạnh so với 159 cờ vòng 1) |
+
+* **Đánh giá Recall / Precision vòng 2 (trên tập đối chiếu L2–L4):**
+  * **Khớp đúng cặp `(frame, box_id, ma_loi)`:** `0/3 = 0,0%` (precision `0/39 = 0,0%`), do 3 lỗi trong `audit_log_r2.csv` (`72291`, `72292`, `72293`) được script gắn mã **`E3` (`R_SIZE`)** vì chiều dài quá ngắn (`0,85–1,02 m`), còn khi K1 soi `cam01` xác định bản chất là hộp thừa xe máy đỗ không người nên phân loại **`E6`**.
+  * **Khớp theo hộp `(frame, box_id)`:** **`3/3 = 100,0%`** (precision tối thiểu theo hộp `3/39 = 7,7%`), cho thấy cổng QC v1 chỉ ra đúng 100% hộp lỗi cần K1 soi ảnh.
+  * Với `E1`, `E2`, `E4`, `E7`: số lỗi audit vòng 2 bằng `0` nên recall là `null` (mẫu số bằng 0) do tác giả đã sửa sạch trước khi chuyền nhờ cổng QC v1.

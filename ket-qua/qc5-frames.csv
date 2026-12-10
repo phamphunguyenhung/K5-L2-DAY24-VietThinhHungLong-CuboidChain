@@ -1,0 +1,11 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s01f00,F-01,khong_loi,,,,,R-V1-06,"Đủ 22 hộp, khớp đồng nhất hướng làn và kiểm chéo vòng 1–2; không phát hiện E5",Viet,,Quét frame v1 theo phạm vi ≤50 m
+L1,s01f40,F-02,khong_loi,,,,,R-V1-06,"Đủ 16 hộp, đã đảo hướng 72470 khớp làn; không phát hiện E5",Viet,,Quét frame v1 theo phạm vi ≤50 m
+L2,s02f10,F-03,khong_loi,,,,,R-V1-06,"Đủ 25 hộp (gồm 2 Bus, 3 Pedestrian thêm mới); quét BEV + cam01/05/08/09 không thấy E5",Long,,Quét frame v1 theo phạm vi ≤50 m
+L2,s02f20,F-04,khong_loi,,,,,R-V1-06,Đủ 16 hộp sau khi loại 3 xe máy đỗ trống 72291–72293; quét BEV + camera không thấy E5,Long,,Quét frame v1 theo phạm vi ≤50 m
+L3,s03f10,F-05,khong_loi,,,,,R-V1-06,"Đủ 14 hộp (gồm 1 Truck, 1 Pedestrian thêm mới); quét BEV + camera không thấy E5",Long,,Quét frame v1 theo phạm vi ≤50 m
+L3,s03f30,F-06,khong_loi,,,,,R-V1-06,Đủ 3 hộp (gồm Bus 72388); quét đủ 7 camera + BEV không phát hiện vật sót E5,Long,,Quét frame v1 theo phạm vi ≤50 m
+L4,s04f20,F-07,khong_loi,,,,,R-V1-06,Đủ 31 hộp (gồm Truck 6021 đã sửa hướng); quét BEV + camera không phát hiện E5,Long,,Quét frame v1 theo phạm vi ≤50 m
+L4,s04f30,F-08,khong_loi,,,,,R-V1-06,"Đủ 14 hộp (gồm Bus 6026 đã thu l=10,2 m và Car 5989 đã sửa hướng); không thấy E5",Long,,Quét frame v1 theo phạm vi ≤50 m
+L5,s05f00,F-09,khong_loi,,,,,R-V1-06,"Đủ 8 hộp (Truck 17908 đã chuẩn hóa w=2,60 m); đối chiếu r1_L5_K2 không phát hiện E5",Hun,,Quét frame v1 theo phạm vi ≤50 m
+L5,s05f30,F-10,khong_loi,,,,,R-V1-06,Đủ 12 hộp sau khi loại hộp ma 17956; đối chiếu r1_L5_K2 không phát hiện E5,Hun,,Quét frame v1 theo phạm vi ≤50 m
