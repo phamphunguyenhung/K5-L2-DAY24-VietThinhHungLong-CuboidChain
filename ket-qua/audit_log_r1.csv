@@ -81,3 +81,4 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L3,s03f50,72240,Car,Hung,Hung,3,E6,chinh,co,T,"Hộp ma tại (11,3; -17,9): cam06 chỉ thấy bụi cây dải phân cách, không có xe; xóa. K1 bỏ sót"
 1,L3,s03f50,72241,Car,Hung,Hung,3,E6,chinh,co,T,"Hộp ma tại (21,3; -14,3): cam06 chỉ thấy bụi cây, không có xe; xóa. K1 bỏ sót"
 1,L3,s03f20,72202,Car,Hung,Hung,3,E2,chinh,co,T,"Đáy hộp -1,33 m, điểm LiDAR thấp nhất trong hộp -1,54 m, mặt đường quanh hộp -1,64 m: lơ lửng ~0,3 m; hạ đáy về -1,60 m. K1 bỏ sót"
+1,L1,s01f10,6748,Car,Viet,Hung,3,E6,chinh,co,T,"Hộp ma Car (3,0 × 1,7 × 1,4 m) tại (17,0; -6,2): camera chỉ thấy hàng bụi cây đỏ dải phân cách, không có xe; 394 điểm là tán cây; xóa. K1 bỏ sót"
